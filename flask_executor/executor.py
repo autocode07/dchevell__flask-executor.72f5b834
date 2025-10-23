@@ -167,7 +167,7 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
         return FutureProxy(future, self)
 
     def submit_stored(self, future_key, fn, *args, **kwargs):
-        r"""Submits the callable using :meth:`Executor.submit` and stores the
+        """Submits the callable using :meth:`Executor.submit` and stores the
         Future in the executor via a
         :class:`~flask_executor.futures.FutureCollection` object available at
         :data:`Executor.futures`. These futures can be retrieved anywhere
@@ -198,15 +198,15 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
                            executor's ``futures`` object with the specified
                            key.
         :param fn: The callable to be executed.
-        :param \*args: A list of positional parameters used with
+        :param \\*args: A list of positional parameters used with
                        the callable.
-        :param \**kwargs: A dict of named parameters used with
+        :param \\**kwargs: A dict of named parameters used with
                           the callable.
 
         :rtype: concurrent.futures.Future
         """
         future = self.submit(fn, *args, **kwargs)
-        self.futures.add(future_key, future)
+        self.futures[future_key] = future
         return future
 
     def map(self, fn, *iterables, **kwargs):
