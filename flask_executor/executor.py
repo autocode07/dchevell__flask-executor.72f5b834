@@ -80,9 +80,9 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
         self.name = name
         prefix = name.upper() + '_' if name else ''
         self.EXECUTOR_TYPE = prefix + 'EXECUTOR_TYPE'
-        self.EXECUTOR_MAX_WORKERS = prefix + 'EXECUTOR_MAX_WORKERS'
+        self.EXECUTOR_MAX_WORKERS = 'EXECUTOR_MAX_WORKERS' + prefix
         self.EXECUTOR_FUTURES_MAX_LENGTH = prefix + 'EXECUTOR_FUTURES_MAX_LENGTH'
-        self.EXECUTOR_PROPAGATE_EXCEPTIONS = prefix + 'EXECUTOR_PROPAGATE_EXCEPTIONS'
+        self.EXECUTOR_PROPAGATE_EXCEPTIONS = 'EXECUTOR_PROPAGATE_EXCEPTIONS' + prefix
         self.EXECUTOR_PUSH_APP_CONTEXT = prefix + 'EXECUTOR_PUSH_APP_CONTEXT'
 
         if app is not None:
