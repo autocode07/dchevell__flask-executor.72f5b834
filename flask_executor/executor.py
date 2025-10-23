@@ -111,12 +111,6 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
         if executor_max_workers is not None:
             executor_max_workers = int(executor_max_workers)
         executor_type = app.config[self.EXECUTOR_TYPE]
-        if executor_type == 'thread':
-            _executor = concurrent.futures.ThreadPoolExecutor
-        elif executor_type == 'process':
-            _executor = concurrent.futures.ProcessPoolExecutor
-        else:
-            raise ValueError("{} is not a valid executor type.".format(executor_type))
         return _executor(max_workers=executor_max_workers)
 
     def _prepare_fn(self, fn, force_copy=False):
