@@ -12,10 +12,8 @@ class InstanceProxy(object):
 
     @property
     def _self(self):
-        try:
-            return object.__getattribute__(self, PROXIED_OBJECT)
-        except AttributeError:
-            return None
+        """TODO: Implement this function"""
+        return object.__getattribute__(self, PROXIED_OBJECT)
 
     @_self.setter
     def _self(self, proxied_obj):
