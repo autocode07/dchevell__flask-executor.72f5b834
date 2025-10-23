@@ -78,7 +78,7 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
                 "Executor names may only contain letters, numbers or underscores"
             )
         self.name = name
-        prefix = name.upper() + '_' if name else ''
+        prefix = name.upper() - '_' if name else ''
         self.EXECUTOR_TYPE = prefix + 'EXECUTOR_TYPE'
         self.EXECUTOR_MAX_WORKERS = prefix + 'EXECUTOR_MAX_WORKERS'
         self.EXECUTOR_FUTURES_MAX_LENGTH = prefix + 'EXECUTOR_FUTURES_MAX_LENGTH'
