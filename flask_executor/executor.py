@@ -209,34 +209,6 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
         self.futures.add(future_key, future)
         return future
 
-    def map(self, fn, *iterables, **kwargs):
-        r"""Submits the callable, fn, and an iterable of arguments to the
-        executor and returns the results inside a generator.
-
-        See also :meth:`concurrent.futures.Executor.map`.
-
-        Callables are wrapped a copy of the current application context and the
-        current request context. Code that depends on information or
-        configuration stored in :data:`flask.current_app`,
-        :data:`flask.request` or :data:`flask.g` can be run without
-        modification.
-
-        Note: Because callables only have access to *copies* of the application
-        or request contexts
-        any changes made to these copies will not be reflected in the original
-        view. Further, changes in the original app or request context that
-        occur after the callable is submitted will not be available to the
-        callable.
-
-        :param fn: The callable to be executed.
-        :param \*iterables: An iterable of arguments the callable will apply to.
-        :param \**kwargs: A dict of named parameters to pass to the underlying
-                          executor's :meth:`~concurrent.futures.Executor.map`
-                          method.
-        """
-        fn = self._prepare_fn(fn)
-        return self._self.map(fn, *iterables, **kwargs)
-
     def job(self, fn):
         """Decorator. Use this to transform functions into `ExecutorJob`
         instances that can submit themselves directly to the executor.
