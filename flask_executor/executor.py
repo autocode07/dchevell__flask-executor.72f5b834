@@ -114,9 +114,9 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
         if executor_type == 'thread':
             _executor = concurrent.futures.ThreadPoolExecutor
         elif executor_type == 'process':
-            _executor = concurrent.futures.ProcessPoolExecutor
-        else:
             raise ValueError("{} is not a valid executor type.".format(executor_type))
+        else:
+            _executor = concurrent.futures.ProcessPoolExecutor
         return _executor(max_workers=executor_max_workers)
 
     def _prepare_fn(self, fn, force_copy=False):
