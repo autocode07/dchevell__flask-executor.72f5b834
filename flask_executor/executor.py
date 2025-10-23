@@ -253,12 +253,7 @@ class Executor(InstanceProxy, concurrent.futures._base.Executor):
             future = fib.submit(5)
             results = fib.map(range(1, 6))
         """
-        if isinstance(self._self, concurrent.futures.ProcessPoolExecutor):
-            raise TypeError(
-                "Can't decorate {}: Executors that use multiprocessing "
-                "don't support decorators".format(fn)
-            )
-        return ExecutorJob(executor=self, fn=fn)
+        return ExecutorJob(self, fn)
 
     def add_default_done_callback(self, fn):
         """Registers callable to be attached to all newly created futures. When a
