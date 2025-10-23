@@ -58,7 +58,7 @@ class ExecutorJob:
         return results
 
 
-class Executor(InstanceProxy, concurrent.futures._base.Executor):
+class Executor(concurrent.futures._base.Executor):
     """An executor interface for :py:mod:`concurrent.futures` designed for
     working with Flask applications.
 
