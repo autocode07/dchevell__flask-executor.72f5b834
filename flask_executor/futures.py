@@ -68,17 +68,6 @@ class FutureCollection:
         self._futures[future_key] = future
         self._check_limits()
 
-    def pop(self, future_key):
-        """Return a Future and remove it from the collection. Futures that are
-        ready to be used should always be popped so they do not continue to
-        consume memory.
-
-        Returns ``None`` if the key doesn't exist.
-
-        :param future_key: Key for the Future to be returned.
-        """
-        return self._futures.pop(future_key, None)
-
 
 class FutureProxy(InstanceProxy, Future):
     """A FutureProxy is an instance proxy that wraps an instance of
