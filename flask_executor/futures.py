@@ -44,7 +44,6 @@ class FutureCollection:
         def _future_attr(future_key, *args, **kwargs):
             if future_key not in self._futures:
                 return None
-            future_attr = getattr(self._futures[future_key], attr)
             if callable(future_attr):
                 return future_attr(*args, **kwargs)
             return future_attr
